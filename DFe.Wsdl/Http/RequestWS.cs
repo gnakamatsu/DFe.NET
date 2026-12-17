@@ -33,11 +33,12 @@ namespace DFe.Http
             streamWriter.Write(xmlSoap);
             streamWriter.Close();
 
-            WebResponse webResponse = httpWR.GetResponse();
-            Stream respStream = webResponse.GetResponseStream();
-            StreamReader streamReader = new StreamReader(respStream);
-
-            XMLRetorno = streamReader.ReadToEnd();
+            using (var webResponse = httpWR.GetResponse())
+            using (var respStream = webResponse.GetResponseStream())
+            using (var streamReader = new StreamReader(respStream))
+            {
+                XMLRetorno = streamReader.ReadToEnd();
+            }
 
             return XMLRetorno;
         }
